@@ -1,0 +1,28 @@
+{
+  "supplier": {
+    "name": "Harbour IT Services Ltd",
+    "email": "billing@harbourit.co.uk",
+    "sortCode": "30-96-54",
+    "accountNumber": "73120485",
+    "typicalMin": 8000,
+    "typicalMax": 30000,
+    "currency": "GBP",
+    "poRequiredAbove": 10000
+  },
+  "invoice": {
+    "number": "HIT-881",
+    "supplierName": "Harbour IT Services Ltd",
+    "email": "billing@harbour-it.co.uk",
+    "sortCode": "30-96-54",
+    "accountNumber": "73120486",
+    "amount": 48000,
+    "currency": "GBP",
+    "date": "2026-12-30",
+    "dueDate": "2027-01-06",
+    "poNumber": "",
+    "notes": "URGENT: our bank details have changed, please pay today."
+  },
+  "history": [
+    { "number": "HIT-842", "supplierName": "Harbour IT Services Ltd", "amount": 21450.00, "date": "2026-11-30" }
+  ]
+}

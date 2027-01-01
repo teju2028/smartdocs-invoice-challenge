@@ -1,0 +1,97 @@
+{
+  "info": {
+    "name": "Invoice Check API",
+    "description": "SmartDocs take-home. Start backend: cd backend && mvn spring-boot:run",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    }
+  ],
+  "item": [
+    {
+      "name": "Check invoice - 48k changed digit (HOLD)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/checks",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"supplier\": {\n    \"name\": \"Harbour IT Services Ltd\",\n    \"email\": \"billing@harbourit.co.uk\",\n    \"sortCode\": \"30-96-54\",\n    \"accountNumber\": \"73120485\",\n    \"typicalMin\": 8000,\n    \"typicalMax\": 30000,\n    \"currency\": \"GBP\",\n    \"poRequiredAbove\": 10000\n  },\n  \"invoice\": {\n    \"number\": \"HIT-881\",\n    \"supplierName\": \"Harbour IT Services Ltd\",\n    \"email\": \"billing@harbour-it.co.uk\",\n    \"sortCode\": \"30-96-54\",\n    \"accountNumber\": \"73120486\",\n    \"amount\": 48000,\n    \"currency\": \"GBP\",\n    \"date\": \"2026-12-30\",\n    \"dueDate\": \"2027-01-06\",\n    \"poNumber\": \"\",\n    \"notes\": \"URGENT: our bank details have changed, please pay today.\"\n  },\n  \"history\": [\n    { \"number\": \"HIT-842\", \"supplierName\": \"Harbour IT Services Ltd\", \"amount\": 21450.00, \"date\": \"2026-11-30\" }\n  ]\n}\n"
+        }
+      }
+    },
+    {
+      "name": "Check invoice - clean (PAY)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/checks",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"supplier\": {\n    \"name\": \"Northgate Facilities Ltd\",\n    \"email\": \"accounts@northgatefacilities.co.uk\",\n    \"sortCode\": \"20-45-77\",\n    \"accountNumber\": \"48291356\",\n    \"typicalMin\": 2000,\n    \"typicalMax\": 9000,\n    \"currency\": \"GBP\",\n    \"poRequiredAbove\": 10000\n  },\n  \"invoice\": {\n    \"number\": \"INV-2041\",\n    \"supplierName\": \"Northgate Facilities Ltd\",\n    \"email\": \"accounts@northgatefacilities.co.uk\",\n    \"sortCode\": \"20-45-77\",\n    \"accountNumber\": \"48291356\",\n    \"amount\": 6340.18,\n    \"currency\": \"GBP\",\n    \"date\": \"2026-12-18\",\n    \"dueDate\": \"2027-01-17\",\n    \"poNumber\": \"\",\n    \"notes\": \"December cleaning contract.\"\n  },\n  \"history\": []\n}\n"
+        }
+      }
+    },
+    {
+      "name": "Check invoice - duplicate (HOLD)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/checks",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"supplier\": {\n    \"name\": \"Northgate Facilities Ltd\",\n    \"email\": \"accounts@northgatefacilities.co.uk\",\n    \"sortCode\": \"20-45-77\",\n    \"accountNumber\": \"48291356\",\n    \"typicalMin\": 2000,\n    \"typicalMax\": 9000,\n    \"currency\": \"GBP\",\n    \"poRequiredAbove\": 10000\n  },\n  \"invoice\": {\n    \"number\": \"INV-1987\",\n    \"supplierName\": \"Northgate Facilities Ltd\",\n    \"email\": \"accounts@northgatefacilities.co.uk\",\n    \"sortCode\": \"20-45-77\",\n    \"accountNumber\": \"48291356\",\n    \"amount\": 6102.44,\n    \"currency\": \"GBP\",\n    \"date\": \"2026-12-28\",\n    \"dueDate\": \"2027-01-27\",\n    \"poNumber\": \"\",\n    \"notes\": \"Resent copy.\"\n  },\n  \"history\": [\n    { \"number\": \"INV-1987\", \"supplierName\": \"Northgate Facilities Ltd\", \"amount\": 6102.44, \"date\": \"2026-11-18\" }\n  ]\n}\n"
+        }
+      }
+    },
+    {
+      "name": "Audit trail",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/audit"
+      }
+    },
+    {
+      "name": "Suppliers (seeded mock data)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/suppliers"
+      }
+    },
+    {
+      "name": "Validation error example (400)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/checks",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"supplier\":{\"name\":\"Harbour IT Services Ltd\"},\"invoice\":{\"number\":\"HIT-999\"}}"
+        }
+      }
+    }
+  ]
+}

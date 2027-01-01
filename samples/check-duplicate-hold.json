@@ -1,0 +1,28 @@
+{
+  "supplier": {
+    "name": "Northgate Facilities Ltd",
+    "email": "accounts@northgatefacilities.co.uk",
+    "sortCode": "20-45-77",
+    "accountNumber": "48291356",
+    "typicalMin": 2000,
+    "typicalMax": 9000,
+    "currency": "GBP",
+    "poRequiredAbove": 10000
+  },
+  "invoice": {
+    "number": "INV-1987",
+    "supplierName": "Northgate Facilities Ltd",
+    "email": "accounts@northgatefacilities.co.uk",
+    "sortCode": "20-45-77",
+    "accountNumber": "48291356",
+    "amount": 6102.44,
+    "currency": "GBP",
+    "date": "2026-12-28",
+    "dueDate": "2027-01-27",
+    "poNumber": "",
+    "notes": "Resent copy."
+  },
+  "history": [
+    { "number": "INV-1987", "supplierName": "Northgate Facilities Ltd", "amount": 6102.44, "date": "2026-11-18" }
+  ]
+}
