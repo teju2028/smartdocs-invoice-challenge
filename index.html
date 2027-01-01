@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Invoice Check — SmartDocs take-home</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <h1>🧾 Invoice Check</h1>
+  <p>Compare an invoice against the supplier record you already trust, before paying.
+     Built for the SmartDocs take-home by Kolli Durga Tejaswani.</p>
+  <label class="examples">Try an example:
+    <select id="exampleSelect" aria-label="Load an example invoice"></select>
+  </label>
+</header>
+<main>
+  <section class="panel"><h2>🏢 Supplier record <span>(what you already trust)</span></h2><form id="supplierForm"></form></section>
+  <section class="panel"><h2>📄 Invoice received <span>(what just arrived)</span></h2><form id="invoiceForm"></form></section>
+  <section class="panel verdict-panel" aria-live="polite">
+    <h2>Verdict</h2>
+    <div id="verdict" class="verdict">—</div>
+    <p id="headline"></p>
+    <ul id="flags"></ul>
+    <div class="row">
+      <button id="checkBtn" type="button">🔍 Check invoice</button>
+      <button id="saveBtn" type="button">💾 Save check to audit trail</button>
+    </div>
+    <p class="hint" id="apiStatus">Checking if the backend is running…</p>
+    <p class="hint">Checks run automatically as you type. “Save” sends it to the Spring Boot backend (POST /api/checks) if running, otherwise stores it in this browser.</p>
+  </section>
+  <section class="panel audit">
+    <h2>🕘 Audit trail <span>(database via backend, or this browser)</span></h2>
+    <div id="auditList"><p class="hint">No checks saved yet.</p></div>
+    <div class="row">
+      <button id="exportBtn" type="button">⬇️ Export audit JSON</button>
+      <button id="clearBtn" type="button">🗑️ Clear audit trail</button>
+    </div>
+  </section>
+</main>
+<footer><p>Rule of thumb: if bank details differ, phone the supplier on a number you already had — never a number printed on the invoice. Data only goes to your local backend (localhost:8080) when it is running.</p></footer>
+<script src="logic.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
